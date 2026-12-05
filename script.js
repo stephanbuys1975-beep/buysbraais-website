@@ -67,6 +67,18 @@ if (smokeLayer) {
 
 const enquiryForm = document.querySelector('[data-enquiry-form]');
 if (enquiryForm) {
+  const sampleMenus = new Map([
+    ['classic-braai', 'The Classic Braai'],
+    ['slow-smoked-feast', 'The Slow-Smoked Feast'],
+    ['kentfield-buffet', 'The Kentfield Buffet']
+  ]);
+  const menuKey = new URLSearchParams(window.location.search).get('menu');
+  const selectedMenu = sampleMenus.get(menuKey);
+  const menuNote = enquiryForm.querySelector('[data-menu-selection]');
+  if (selectedMenu && menuNote) {
+    menuNote.textContent = 'Menu: ' + selectedMenu;
+    menuNote.hidden = false;
+  }
   enquiryForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
@@ -95,6 +107,7 @@ if (enquiryForm) {
       `Event location: ${location}`,
       `Approximate guests: ${guests}`,
       `Event date: ${dateForMessage}`,
+      ...(selectedMenu ? [`Menu: ${selectedMenu}`] : []),
       ...(notes ? ['', `Other details: ${notes}`] : [])
     ].join('\n');
 
