@@ -196,3 +196,8 @@
     padding: 26px 22px;
   }
 }
+
+.gallery-showcase-grid .catering-buffet img { object-position: center 44%; }
+@media (max-width: 820px) {
+  .gallery-showcase-grid .catering-buffet { grid-column: 1 / -1; }
+}
