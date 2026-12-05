@@ -71,39 +71,36 @@ if (enquiryForm) {
     event.preventDefault();
 
     const formData = new FormData(enquiryForm);
-    const website = String(formData.get('website') || '').trim();
-    if (website) return;
+    if (String(formData.get('website') || '').trim()) return;
 
-    const name = String(formData.get('full_name') || '').trim();
-    const telephone = String(formData.get('telephone') || '').trim();
-    const email = String(formData.get('email') || '').trim();
-    const eventType = String(formData.get('event_type') || '').trim();
-    const eventDate = String(formData.get('event_date') || '').trim();
     const location = String(formData.get('location') || '').trim();
-    const guestCount = String(formData.get('guest_count') || '').trim();
-    const requirements = String(formData.get('event_requirements') || '').trim();
+    const guests = String(formData.get('guest_count') || '').trim();
+    const eventDate = String(formData.get('event_date') || '').trim();
+    const notes = String(formData.get('event_requirements') || '').trim();
+    if (!location) {
+      const input = enquiryForm.elements.namedItem('location');
+      input.setCustomValidity('Enter the event postcode or town.');
+      input.reportValidity();
+      return;
+    }
+    if (!Number.isSafeInteger(Number(guests)) || Number(guests) < 1) return;
 
-    const dateForMessage = eventDate
-      ? new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${eventDate}T12:00:00Z`))
-      : 'Not confirmed';
-
+    const date = eventDate ? new Date(`${eventDate}T12:00:00Z`) : null;
+    const dateForMessage = date && !Number.isNaN(date.getTime())
+      ? new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(date)
+      : 'Not confirmed yet';
     const message = [
       "Hi Oliver, I'd like a Buys Braai's catering quote.",
       '',
-      `Name: ${name}`,
-      `Telephone: ${telephone}`,
-      `Email: ${email}`,
-      '',
-      `Event type: ${eventType || 'Not specified'}`,
+      `Event location: ${location}`,
+      `Approximate guests: ${guests}`,
       `Event date: ${dateForMessage}`,
-      `Location: ${location}`,
-      `Estimated guests: ${guestCount}`,
-      '',
-      'Food preferences and other details:',
-      requirements
+      ...(notes ? ['', `Other details: ${notes}`] : [])
     ].join('\n');
 
-    const whatsappUrl = `https://wa.me/447741639494?text=${encodeURIComponent(message)}`;
-    window.location.href = whatsappUrl;
+    window.location.href = `https://wa.me/447741639494?text=${encodeURIComponent(message)}`;
   });
+  const locationInput = enquiryForm.elements.namedItem('location');
+  locationInput.addEventListener('input', () => locationInput.setCustomValidity(''));
+  enquiryForm.hidden = false;
 }

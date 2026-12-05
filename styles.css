@@ -1271,3 +1271,43 @@ button, input, textarea { font: inherit; }
     grid-row: 2;
   }
 }
+
+/* Homepage: keep the offer and quote links beside a real event photo. */
+.hero.hero-with-photo {
+  min-height: 0;
+  padding: clamp(32px, 6vw, 80px) 0;
+  background: linear-gradient(115deg, #0e0d0b, #251912);
+}
+.hero-with-photo .hero-grid {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  gap: clamp(22px, 4vw, 52px);
+}
+.hero-with-photo h1 {
+  font-size: clamp(2.4rem, 4.6vw, 4.55rem);
+  line-height: 1.03;
+  letter-spacing: 0;
+  text-transform: none;
+  text-wrap: balance;
+}
+.hero-event-photo {
+  margin: 0;
+  background: #1b1612;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.hero-event-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+.hero-with-photo .hero-actions { gap: 12px; }
+.contact-email-link { align-self: center; }
+.enquiry-form[hidden] { display: none; }
+.enquiry-form-short textarea { min-height: 86px; }
+
+@media (max-width: 740px) {
+  .hero-with-photo .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-with-photo .hero-lead { font-size: 1.05rem; margin: 18px 0 20px; }
+}
