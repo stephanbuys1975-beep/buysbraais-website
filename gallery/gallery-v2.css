@@ -201,3 +201,20 @@
 @media (max-width: 820px) {
   .gallery-showcase-grid .catering-buffet { grid-column: 1 / -1; }
 }
+
+.gallery-recap-photo {
+  width: min(100%, 420px);
+  margin: 1.25rem 0 0;
+}
+
+.gallery-recap-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(241, 223, 192, .14);
+}
+
+.gallery-recap-photo figcaption {
+  margin-top: .5rem;
+  font-size: .9rem;
+}
