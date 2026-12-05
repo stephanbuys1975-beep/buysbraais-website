@@ -39,7 +39,7 @@
   <header class="site-header">
     <div class="shell nav-shell">
       <a class="brand" href="../index.html" aria-label="Buys Braai’s home">
-        <img src="../assets/buys-braais-logo.png" alt="Buys Braai’s">
+        <img src="../assets/buys-braais-logo-nav.webp" width="192" height="192" alt="Buys Braai’s">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
         <span class="sr-only">Open menu</span>
@@ -65,6 +65,7 @@
         <div class="hero-actions">
           <a class="button" href="tel:+447741639494">Call 07741 639494</a>
           <a class="button button-whatsapp" href="https://wa.me/447741639494" rel="noopener noreferrer">WhatsApp Oliver</a>
+          <a class="contact-email-link" href="mailto:oliver@buysbraais.com">Email Oliver</a>
         </div>
       </div>
     </section>
@@ -83,7 +84,7 @@
           </div>
         </div>
 
-        <form class="enquiry-form" data-enquiry-form>
+        <form class="enquiry-form enquiry-form-short" data-enquiry-form hidden>
           <label class="hp-field" aria-hidden="true">
             <span>Website</span>
             <input type="text" name="website" tabindex="-1" autocomplete="off">
@@ -91,60 +92,29 @@
 
           <div class="form-row">
             <label>
-              <span>Full Name*</span>
-              <input type="text" name="full_name" placeholder="Your full name" autocomplete="name" required>
+              <span>Event postcode or town*</span>
+              <input type="text" name="location" placeholder="e.g. Sevenoaks" maxlength="100" required>
             </label>
-
             <label>
-              <span>Telephone Number*</span>
-              <input type="tel" name="telephone" placeholder="07700 900000" autocomplete="tel" required>
-            </label>
-          </div>
-
-          <div class="form-row">
-            <label>
-              <span>Email Address*</span>
-              <input type="email" name="email" placeholder="name@example.com" autocomplete="email" required>
-            </label>
-
-            <label>
-              <span>Event Type</span>
-              <select name="event_type">
-                <option value="">Choose an event type</option>
-                <option>Private party or birthday</option>
-                <option>Wedding or celebration</option>
-                <option>Corporate event</option>
-                <option>Festival, market or public event</option>
-                <option>Something else</option>
-              </select>
-            </label>
-          </div>
-
-          <div class="form-row form-row-three">
-            <label>
-              <span>Event Date</span>
-              <input type="date" name="event_date">
-            </label>
-
-            <label>
-              <span>Location / Postcode*</span>
-              <input type="text" name="location" placeholder="Town or postcode" autocomplete="postal-code" required>
-            </label>
-
-            <label>
-              <span>Estimated Guests*</span>
-              <input type="number" name="guest_count" min="1" inputmode="numeric" placeholder="e.g. 40" required>
+              <span>Approximate guest count*</span>
+              <input type="number" name="guest_count" min="1" step="1" inputmode="numeric" placeholder="e.g. 40" required>
             </label>
           </div>
 
           <label>
-            <span>Food Preferences &amp; Other Details*</span>
-            <textarea name="event_requirements" rows="5" placeholder="Tell us what you have in mind, including any dietary requirements or serving preferences." required></textarea>
+            <span>Event date (optional)</span>
+            <input type="date" name="event_date" aria-describedby="date-note">
+            <small id="date-note" class="form-preview-note">Not sure yet? Leave it blank.</small>
           </label>
 
-          <button class="button button-whatsapp" type="submit">Send Enquiry via WhatsApp</button>
-          <p class="form-preview-note" data-form-note>WhatsApp will open with your enquiry pre-filled. You can review the message before sending it to Oliver.</p>
+          <label>
+            <span>Anything else? (optional)</span>
+            <textarea name="event_requirements" rows="3" maxlength="500" placeholder="Event type, food preferences or questions"></textarea>
+          </label>
+          <button class="button button-whatsapp" type="submit" aria-describedby="whatsapp-note">Continue to WhatsApp</button>
+          <p id="whatsapp-note" class="form-preview-note">Review the prepared message in WhatsApp and tap Send when you’re ready.</p>
         </form>
+        <noscript><p>Use the call, email or WhatsApp links to enquire directly.</p></noscript>
       </div>
     </section>
 
@@ -159,7 +129,7 @@
           <article class="process-step">
             <span>01</span>
             <h3>Share the Essentials</h3>
-            <p>Tell Oliver the date, location, event type, guest estimate and what you would like to discuss.</p>
+            <p>Start with the location and a rough guest count. Add the date if you know it.</p>
           </article>
           <article class="process-step">
             <span>02</span>
